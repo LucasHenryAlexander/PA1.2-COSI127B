@@ -1,0 +1,101 @@
+CREATE TABLE MotionPicture (
+	id int NOT NULL,
+	name varchar(255),
+	rating float CHECK (rating >= 0 AND rating <= 10),
+	production varchar(255),
+	budget BIGINT CHECK (budget > 0),
+	PRIMARY KEY (id)
+);
+
+CREATE TABLE Users (
+	email varchar(255),
+	name varchar(255),
+	age int CHECK (age >= 0),
+	PRIMARY KEY (email)
+);
+
+CREATE TABLE Likes (
+	uemail varchar(255),
+	mpid int NOT NULL,
+	PRIMARY KEY (uemail, mpid),
+	FOREIGN KEY (uemail)
+		REFERENCES Users(email)
+		ON DELETE CASCADE,
+	FOREIGN KEY (mpid)
+		REFERENCES MotionPicture(id)
+		ON DELETE CASCADE
+);
+
+CREATE TABLE Movie (
+	mpid int NOT NULL,
+	boxoffice_collection float CHECK (boxoffice_collection >= 0),
+	PRIMARY KEY (mpid),
+	FOREIGN KEY (mpid)
+		REFERENCES MotionPicture(id)
+		ON DELETE CASCADE
+);
+
+CREATE TABLE Series (
+	mpid int NOT NULL,
+	season_count int CHECK (season_count >= 1),
+	PRIMARY KEY (mpid),
+	FOREIGN KEY (mpid)
+		REFERENCES MotionPicture(id)
+		ON DELETE CASCADE
+);
+
+CREATE TABLE People (
+	id int NOT NULL,
+name varchar(255),
+	nationality varchar(255),
+	dob date,
+	gender varchar(255),
+	PRIMARY KEY (id)
+);
+
+CREATE TABLE Role (
+	mpid int NOT NULL,
+	pid int NOT NULL,
+	role_name varchar(255),
+	PRIMARY KEY (mpid, pid, role_name),
+	FOREIGN KEY (mpid)
+		REFERENCES MotionPicture(id)
+		ON DELETE CASCADE,
+	FOREIGN KEY (pid)
+		REFERENCES People(id)
+		ON DELETE CASCADE
+);
+
+CREATE TABLE Award (
+	mpid int NOT NULL,
+	pid int NOT NULL,
+	award_name varchar(255),
+	award_year year,
+	PRIMARY KEY (mpid, pid, award_name, award_year),
+	FOREIGN KEY (mpid)
+		REFERENCES MotionPicture(id)
+		ON DELETE CASCADE,
+	FOREIGN KEY (pid)
+		REFERENCES People(id)
+		ON DELETE CASCADE
+);
+
+CREATE TABLE Genre (
+	mpid int NOT NULL,
+	genre_name varchar(255),
+	PRIMARY KEY (mpid, genre_name),
+	FOREIGN KEY (mpid)
+		REFERENCES MotionPicture(id)
+		ON DELETE CASCADE
+);
+
+CREATE TABLE Location (
+	mpid int NOT NULL,
+	zip int NOT NULL,
+	city varchar(255),
+	country varchar(255),
+	PRIMARY KEY (mpid, zip),
+	FOREIGN KEY (mpid)
+		REFERENCES MotionPicture(id)
+		ON DELETE CASCADE
+);
